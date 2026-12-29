@@ -1,7 +1,9 @@
 import { endingStart, type MixRhythm, type RhythmRow } from '../data/rhythm';
 import { audioEngine } from './audioEngine';
 
-const LOOKAHEAD_SEC = 0.16;
+/** Browsers call a timer in a hidden tab only once a second. */
+const LOOKAHEAD_SEC = 1.2;
+const LATE_SEC = 0.16;
 const TICK_MS = 30;
 const LEAD_SEC = 0.12;
 const COUNT_IN = 4;
@@ -141,7 +143,7 @@ export class RhythmPlayer {
       const cue = this.cues[this.nextCue];
       const time = this.startedAt + (cue.beat - this.range.start + this.lap * length) * this.spb;
       if (time > now + LOOKAHEAD_SEC) return;
-      if (time > now - LOOKAHEAD_SEC) audioEngine.cueAt(cue.kind, time);
+      if (time > now - LATE_SEC) audioEngine.cueAt(cue.kind, time);
       this.nextCue += 1;
     }
     const { start, end, to } = this.range;
@@ -160,7 +162,8 @@ export class RhythmPlayer {
     const offset = (from + this.voiceLead) * this.spb;
     const room = (until - from) * this.spb - BEFORE_NEXT_WORD_SEC;
     const seconds = Math.min((to - from) * this.spb + (loop ? 0 : LAST_SOUND_SEC), room);
-    audioEngine.clipAt(this.voice, Math.max(time, now), offset, seconds);
+    const late = Math.max(0, now - time);
+    if (late < seconds) audioEngine.clipAt(this.voice, time + late, offset + late, seconds - late);
     this.voicedLaps += 1;
   }
 }

@@ -5,7 +5,7 @@ import { parseBody, rowsOf } from '../data/parse';
 import { endingStart, RHYTHMS, rhythmOf, rhythmRows, voiceFile } from '../data/rhythm';
 import { audioEngine } from './audioEngine';
 import { parseRoute } from './route';
-import { cuesIn, playRange } from './rhythmPlayer';
+import { cuesIn, playRange, RhythmPlayer } from './rhythmPlayer';
 import { filterFamilyGroups } from './search';
 import { loadPrefs, savePrefs } from './storage';
 import {
@@ -203,6 +203,43 @@ test('a repeated line calls its own words in full and nothing of the lines aroun
       });
       assert.ok(playRange(rhythm, rows).to >= rhythm.words.at(-1)!.end, `${mix.slug} stops too early`);
     }
+  }
+});
+
+test('the voice and the beat stay together when the browser slows its timers down', () => {
+  const standard = CATALOG.find(({ slug }) => slug === 'standard')!;
+  const rhythm = rhythmOf(standard)!;
+  const range = playRange(rhythm, rhythmRows(standard, rhythm), 2);
+  let clock = 0;
+  let tick = () => {};
+  const voices: { time: number; offset: number }[] = [];
+  const downs: number[] = [];
+  Object.assign(globalThis, {
+    window: { setInterval: (run: () => void) => ((tick = run), 1), clearInterval: () => {} },
+  });
+  Object.assign(audioEngine, {
+    now: () => clock,
+    cancelCues: () => {},
+    cueAt: (kind: string, time: number) => kind === 'down' && downs.push(time),
+    clipAt: (_: AudioBuffer, time: number, offset: number) => voices.push({ time, offset }),
+  });
+  try {
+    const player = new RhythmPlayer();
+    player.play(rhythm, range, 1, {} as AudioBuffer, () => {});
+    for (clock = 1; clock < 12; clock++) tick();
+    const spb = 60 / rhythm.bpm;
+    const start = 0.12 + 4 * spb;
+    const lap = (range.end - range.start) * spb;
+    assert.ok(voices.length > 5);
+    voices.forEach(({ time, offset }, i) => {
+      const beat = offset / spb - rhythm.lead - range.start;
+      assert.ok(Math.abs(time - (start + i * lap + beat * spb)) < 0.001, `the voice is off the beat in round ${i + 1}`);
+    });
+    downs.forEach((time, i) => assert.ok(Math.abs(time - (start + i * lap)) < 0.001, `beat 1 of round ${i + 1} is missing`));
+    player.stop();
+  } finally {
+    for (const name of ['now', 'cancelCues', 'cueAt', 'clipAt'] as const) delete (audioEngine as Partial<typeof audioEngine>)[name];
+    delete (globalThis as { window?: unknown }).window;
   }
 });
 
