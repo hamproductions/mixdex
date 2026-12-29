@@ -138,6 +138,35 @@ test('Order Builder window and multi-MIX Quick Quiz produce valid drills for any
   assert.ok(plain.includes('Tiger'));
 });
 
+test('a quiz question has one right answer, also when MIXes begin with the same words', () => {
+  const starts = (long: string, short: string) => `${long}・`.startsWith(`${short}・`);
+  for (const slug of ['japanese', 'jp-gyaku', 'jp-short', 'standard', 'pokemon', 'chikipa-3ren']) {
+    const mix = CATALOG.find((m) => m.slug === slug)!;
+    const phrases = extractPhraseChunks(mix).map(({ jp }) => jp);
+    for (let round = 0; round < 200; round++) {
+      let seed = round * 7919 + 1;
+      const rng = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+      const others = [mix, CATALOG[round % CATALOG.length]];
+      const questions = buildQuizQuestions([...new Set(others)], CATALOG, 20, rng);
+      for (const { id, kind, options, answer, mixSlug } of questions) {
+        if (mixSlug !== slug) continue;
+        const wrong = options.filter((option) => option !== answer);
+        if (kind === 'which-mix') {
+          for (const option of wrong) {
+            const other = CATALOG.find((m) => m.slug === option.id)!;
+            const begins = extractPhraseChunks(other).map(({ jp }) => jp).join('・');
+            assert.ok(!starts(begins, phrases[0]), `${slug} begins like ${other.slug}`);
+          }
+        } else {
+          const from = kind === 'mix-opener' ? 0 : Number(id.split(':').at(-1));
+          const following = phrases.slice(from).join('・');
+          for (const { jp } of wrong) assert.ok(!starts(following, jp), `${id}: ${jp} is right too`);
+        }
+      }
+    }
+  }
+});
+
 test('measured rhythms name real words, run forward in time and cover the whole MIX', () => {
   for (const [slug, rhythm] of Object.entries(RHYTHMS)) {
     const mix = CATALOG.find((m) => m.slug === slug);

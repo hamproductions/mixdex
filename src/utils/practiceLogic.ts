@@ -187,6 +187,9 @@ export interface QuizQuestion {
   options: QuizOption[];
 }
 
+/** One phrase is the beginning of the other, so both would be a right answer. */
+const beginAlike = (a: string, b: string) => `${a}・`.startsWith(`${b}・`) || `${b}・`.startsWith(`${a}・`);
+
 const compactRo = (ro: string) => ro.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
 function shuffleWithRng<T>(arr: T[], rng: () => number): T[] {
@@ -254,6 +257,7 @@ export function buildQuizQuestions(
       const distractors: QuizOption[] = [];
       for (const cand of shuffleWithRng(localPool, rng)) {
         if (seenJp.has(cand.jp) || seenRo.has(compactRo(cand.ro))) continue;
+        if (followers.some((c) => beginAlike(c.jp, cand.jp))) continue;
         seenJp.add(cand.jp);
         seenRo.add(compactRo(cand.ro));
         distractors.push({ id: cand.id, jp: cand.jp, ro: cand.ro });
@@ -294,7 +298,8 @@ export function buildQuizQuestions(
       const seenNames = new Set<string>([mix.name]);
       for (const cand of shuffleWithRng(namePool, rng)) {
         if (seenNames.has(cand.name)) continue;
-        if (extractPhraseChunks(cand)[0]?.jp === opener.jp) continue;
+        const start = extractPhraseChunks(cand)[0]?.jp;
+        if (start && beginAlike(start, opener.jp)) continue;
         seenNames.add(cand.name);
         nameDistractors.push({
           id: cand.slug,
@@ -324,6 +329,7 @@ export function buildQuizQuestions(
       for (const cand of shuffleWithRng(namePool, rng)) {
         const candChunks = extractPhraseChunks(cand);
         if (!candChunks[0] || seenOpeners.has(candChunks[0].jp)) continue;
+        if (beginAlike(candChunks[0].jp, opener.jp)) continue;
         seenOpeners.add(candChunks[0].jp);
         openerDistractors.push({
           id: candChunks[0].id,
