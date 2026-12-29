@@ -101,7 +101,8 @@ export function RhythmChant({ mix, rhythm, loopRow, onLoopRow, beat, playing, fo
   useEffect(() => {
     const root = ref.current;
     if (!root || !playing) return;
-    const marks = [...root.querySelectorAll<HTMLElement>('[data-from]')].map((el) => ({
+    const repeated = loopRow === undefined ? undefined : root.querySelectorAll('button')[loopRow];
+    const marks = [...(repeated ?? root).querySelectorAll<HTMLElement>('[data-from]')].map((el) => ({
       el,
       from: Number(el.dataset.from),
       to: Number(el.dataset.to),
@@ -119,7 +120,10 @@ export function RhythmChant({ mix, rhythm, loopRow, onLoopRow, beat, playing, fo
         if (el.dataset.state !== state) el.dataset.state = state;
       }
       const active = rows.findIndex(
-        (row, i) => now >= row.start - row.head && now < row.end - (rows[i + 1]?.head ?? 0)
+        (row, i) =>
+          (loopRow === undefined || loopRow === i) &&
+          now >= row.start - row.head &&
+          now < row.end - (rows[i + 1]?.head ?? 0)
       );
       heads.forEach((head, i) => {
         head.style.opacity = i === active ? '1' : '0';
