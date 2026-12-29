@@ -5,6 +5,7 @@ import { parseBody, rowsOf } from '../data/parse';
 import { endingStart, RHYTHMS, rhythmOf, rhythmRows, voiceFile } from '../data/rhythm';
 import { audioEngine } from './audioEngine';
 import { parseRoute } from './route';
+import { cuesIn, playRange } from './rhythmPlayer';
 import { filterFamilyGroups } from './search';
 import { loadPrefs, savePrefs } from './storage';
 import {
@@ -176,6 +177,32 @@ test('a measured ending follows the MIX and only plays when it is switched on', 
     const rows = rhythmRows(mix, whole);
     assert.equal(rows.filter((row) => row.part === 'ending').length, 1, mix.slug);
     assert.ok(rows.at(-1)!.end <= whole.beats && rows.at(-1)!.words.length > 0, mix.slug);
+  }
+});
+
+test('a repeated line calls its own words in full and nothing of the lines around it', () => {
+  for (const mix of CATALOG) {
+    for (const rhythm of new Set([rhythmOf(mix), rhythmOf(mix, true)])) {
+      if (!rhythm) continue;
+      const rows = rhythmRows(mix, rhythm);
+      rows.forEach((row, i) => {
+        const range = playRange(rhythm, rows, i);
+        const name = `${mix.slug}, line ${i + 1}`;
+        const called = cuesIn(rhythm, range).filter(({ kind }) => kind === 'word');
+        assert.deepEqual(called.map(({ beat }) => beat), row.words.flatMap(({ at }) => at), name);
+        if (row.words.length === 0) return;
+        const last = row.words.at(-1)!;
+        const index = rhythm.words.indexOf(last);
+        const next = rhythm.words[index + 1]?.at[0] ?? Infinity;
+        const before = rhythm.words[index - row.words.length]?.end ?? -Infinity;
+        assert.ok(range.to + 0.001 >= Math.min((last.at.at(-1)! + last.end) / 2, next - 0.2), `${name} breaks off`);
+        assert.ok(range.to < next, `${name} runs into the next line`);
+        assert.ok(range.from >= Math.min(before, row.words[0].at[0] - 0.2), `${name} starts in the line before`);
+        assert.ok(range.to - range.from < range.end - range.start + 0.001, `${name} talks over itself`);
+        assert.ok(range.from + rhythm.lead >= 0, `${name} starts before its voice file`);
+      });
+      assert.ok(playRange(rhythm, rows).to >= rhythm.words.at(-1)!.end, `${mix.slug} stops too early`);
+    }
   }
 });
 

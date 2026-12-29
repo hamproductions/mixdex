@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
-import { endingStart, rhythmRows, voiceFile, type MixRhythm } from '../data/rhythm';
+import { rhythmRows, voiceFile, type MixRhythm } from '../data/rhythm';
 import { useDisplay } from '../display';
 import { useRhythm } from '../hooks/useRhythm';
 import type { MixItem, RhythmSpeed } from '../types';
+import { playRange, SILENCE } from '../utils/rhythmPlayer';
 import { cx, Segmented } from './ui';
 
 export interface RhythmSettings {
@@ -19,21 +20,10 @@ export function useMixRhythm(
   rhythm: MixRhythm | undefined,
   { speed, line }: Pick<RhythmSettings, 'speed' | 'line'>
 ) {
-  const range = useMemo(() => {
-    if (!rhythm) return { start: 0, end: 0, head: 0, tail: 0, loop: false };
-    const rows = rhythmRows(mix, rhythm);
-    const row = line === undefined ? undefined : rows[line];
-    const [first, last] = row ? [row, row] : [rows[0], rows[rows.length - 1]];
-    const tail = rows[rows.indexOf(last) + 1]?.head ?? 0;
-    return {
-      start: first.start,
-      end: last.end,
-      head: first.head,
-      tail,
-      silentFrom: endingStart(rhythm),
-      loop: row !== undefined,
-    };
-  }, [mix, rhythm, line]);
+  const range = useMemo(
+    () => (rhythm ? playRange(rhythm, rhythmRows(mix, rhythm), line) : SILENCE),
+    [mix, rhythm, line]
+  );
   const voiceUrl = rhythm && voiceFile(mix, speed);
   return useRhythm(rhythm, range, Number(speed) / 100, voiceUrl);
 }
