@@ -1,0 +1,27 @@
+import { chromium } from 'playwright';
+import { mkdirSync } from 'node:fs';
+const [base, out] = process.argv.slice(2);
+mkdirSync(out, { recursive: true });
+const browser = await chromium.launch({ args: ['--mute-audio'] });
+const context = await browser.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 2, locale: 'ja-JP', serviceWorkers: 'block' });
+await context.route('**/*', (route) => (route.request().url().startsWith(base) && route.request().method() === 'GET' ? route.continue() : route.abort()));
+const page = await context.newPage();
+page.setDefaultTimeout(15_000);
+page.on('pageerror', (error) => console.log('PAGE ERROR', error.message));
+const saved = () => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mixdex:v3:prefs') ?? '{}').progress ?? {}).length);
+await page.goto(`${base}#/codex`);
+await page.waitForTimeout(1200);
+await page.evaluate(() => {
+  Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+});
+await page.getByRole('button', { name: /覚えた/ }).first().click();
+await page.waitForTimeout(700);
+const told = await page.getByRole('status').allInnerTexts();
+console.log('marked as learned with a full storage, message:', JSON.stringify(told.join(' ').trim()), '| stored:', await saved());
+await page.screenshot({ path: `${out}/full.png` });
+await page.goto('about:blank');
+await page.goto(`${base}#/mix/50%`);
+await page.waitForTimeout(1200);
+console.log('cut-off link, letters on the page:', (await page.locator('body').innerText()).trim().length);
+await page.screenshot({ path: `${out}/link.png` });
+await browser.close();

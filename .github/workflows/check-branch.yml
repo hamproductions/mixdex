@@ -1,0 +1,43 @@
+name: Look at a branch
+
+on:
+  push:
+    branches: [fix/full-storage]
+
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: '1'
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [live, new]
+    name: look ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - if: matrix.version == 'live'
+        run: git checkout -q origin/main -- src
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm run build
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium && sudo apt-get install -y -q fonts-noto-cjk > /dev/null
+      - run: |
+          (npx vite preview --port 4173 --strictPort > /tmp/preview.txt 2>&1 &)
+          for i in $(seq 1 20); do curl -fs http://localhost:4173/ > /dev/null && break; sleep 0.5; done
+          node .github/check/look.mjs http://localhost:4173/ /tmp/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: look-${{ matrix.version }}
+          path: /tmp/out
+          retention-days: 2
