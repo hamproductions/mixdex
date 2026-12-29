@@ -111,13 +111,11 @@ export function buildOrderWindow(
   const choices: OrderChoice[] = [];
   const seen = new Set<string>();
   for (let i = completedCount; i < tokensJp.length && choices.length < windowSize; i++) {
-    if (seen.has(tokensJp[i])) continue;
+    const ro = tokensRo[i] || tokensJp[i];
+    if (seen.has(tokensJp[i]) || seen.has(compactRo(ro))) continue;
     seen.add(tokensJp[i]);
-    choices.push({
-      tokenIndex: i,
-      jp: tokensJp[i],
-      ro: tokensRo[i] || tokensJp[i],
-    });
+    seen.add(compactRo(ro));
+    choices.push({ tokenIndex: i, jp: tokensJp[i], ro });
   }
 
   for (let i = choices.length - 1; i > 0; i--) {

@@ -110,6 +110,16 @@ test('Order Builder window and multi-MIX Quick Quiz produce valid drills for any
   assert.equal(tailWin.length, 2); // remaining tokens 5 & 6
   assert.ok(tailWin.some((c) => c.tokenIndex === 5));
 
+  // Never two words that read the same in letters
+  for (const mix of CATALOG) {
+    mix.sequence.forEach((token, i) => {
+      const choices = buildOrderWindow(mix.sequence, mix.reading, i);
+      const letters = choices.map(({ ro }) => ro.toLowerCase());
+      assert.equal(new Set(letters).size, letters.length, `${mix.slug} offers a word twice`);
+      assert.ok(choices.some(({ jp }) => jp === token), `${mix.slug} hides the next word`);
+    });
+  }
+
   // Single-MIX quiz produces sequential chain questions
   const singleQ = buildQuizQuestions([std], CATALOG, 10, () => 0.4);
   assert.equal(singleQ.length, 4);
