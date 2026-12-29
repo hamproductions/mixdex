@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { CATALOG, groupFamilies, getFamilyVariants } from '../data/catalog';
 import { parseBody, rowsOf } from '../data/parse';
 import { endingStart, RHYTHMS, rhythmOf, rhythmRows, voiceFile } from '../data/rhythm';
+import { audioEngine } from './audioEngine';
 import { parseRoute } from './route';
 import { filterFamilyGroups } from './search';
 import { loadPrefs, savePrefs } from './storage';
@@ -217,6 +218,29 @@ test('savePrefs says when the browser is full and keeps what was saved before', 
     full = true;
     assert.equal(savePrefs({ ...prefs, progress: { japanese: 'learned' } }), false);
     assert.deepEqual(loadPrefs().progress, { standard: 'learned' });
+  } finally {
+    delete (globalThis as { window?: unknown }).window;
+  }
+});
+
+test('the sound wakes up again after a phone call', () => {
+  const woken: string[] = [];
+  let state = 'running';
+  class AudioContext {
+    get state() {
+      return state;
+    }
+    async resume() {
+      woken.push(state);
+      state = 'running';
+    }
+  }
+  Object.assign(globalThis, { window: { AudioContext } });
+  try {
+    audioEngine.unlock();
+    for (state of ['interrupted', 'suspended']) audioEngine.unlock();
+    audioEngine.unlock();
+    assert.deepEqual(woken, ['interrupted', 'suspended']);
   } finally {
     delete (globalThis as { window?: unknown }).window;
   }

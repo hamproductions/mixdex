@@ -25,7 +25,8 @@ class MixAudioEngine {
     if (!this.ctx) {
       this.ctx = new AudioCtx();
     }
-    if (this.ctx.state === 'suspended') {
+    // iPhones call it "interrupted" after a phone call or another app's sound.
+    if (this.ctx.state !== 'running') {
       this.ctx.resume().catch(() => {});
     }
     return this.ctx;
