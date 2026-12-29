@@ -6,8 +6,8 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ${{ matrix.engine == 'webkit' && 'macos-latest' || 'ubuntu-latest' }}
-    timeout-minutes: 8
+    runs-on: ${{ matrix.engine == 'webkit' && 'macos-15-intel' || 'ubuntu-latest' }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: (command -v ffmpeg || (command -v brew && HOMEBREW_NO_AUTO_UPDATE=1 brew install -q ffmpeg) || sudo apt-get install -y -q ffmpeg) > /dev/null && cd move && npm init -y > /dev/null && npm i playwright@latest --no-audit --no-fund && npx playwright install --with-deps ${{ matrix.engine }} > /dev/null
+      - run: (command -v ffmpeg || (command -v brew && HOMEBREW_NO_AUTO_UPDATE=1 brew install -q ffmpeg) || sudo apt-get install -y -q ffmpeg) > /dev/null && cd move && npm init -y > /dev/null && npm i playwright@latest --no-audit --no-fund && node install.mjs ${{ matrix.engine }}
       - if: matrix.place == 'rehearsal'
         run: |
           cd move && (OLD_APP=$PWD/../vcc/mixdex node local.mjs > server.log 2>&1 &) && sleep 2
