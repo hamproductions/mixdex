@@ -107,15 +107,15 @@ const CONTEXT: Record<string, { en: string; ja: string }> = {
   japanese: { en: 'Interlude after 1st chorus', ja: '1番サビ後・間奏' },
   ainu: { en: 'Outro or 3rd instrumental', ja: 'アウトロ・落ちサビ後' },
   'ainu-zenkyou': { en: 'Outro or 3rd instrumental', ja: 'アウトロ・落ちサビ後' },
-  'kahen-3ren': { en: 'Long 16-bar instrumental / bridge', ja: '長い間奏（16小節）・大サビ前' },
-  'world-chaos': { en: 'Ochisabi / dramatic break', ja: '落ちサビ・静かなパート明け' },
-  'konton-short': { en: 'Ochisabi / dramatic break', ja: '落ちサビ・静かなパート明け' },
-  'konton-gyaku': { en: 'Immediately after forward Konton', ja: '混沌MIXの折り返し後半' },
-  'kahen-starter': { en: 'Pre-intro (4-bar opener)', ja: 'イントロ前の4小節' },
-  bismarck: { en: 'Often 2nd A-melody', ja: '2番Aメロなど' },
+  'kahen-3ren': { en: 'Long 16-bar instrumental or bridge', ja: '長い間奏（16小節）・大サビ前' },
+  'world-chaos': { en: 'Ochisabi (quiet chorus near the end)', ja: '落ちサビ・静かなパート明け' },
+  'konton-short': { en: 'Ochisabi (quiet chorus near the end)', ja: '落ちサビ・静かなパート明け' },
+  'konton-gyaku': { en: 'Right after the forward Konton', ja: '混沌MIXの後半（折り返し後）' },
+  'kahen-starter': { en: 'Pre-intro (4-bar opener)', ja: 'イントロ前（4小節）' },
+  bismarck: { en: 'Often in the 2nd verse', ja: '2番Aメロなど' },
   'myohon-square': { en: 'Pre-intro (4-bar opener)', ja: 'イントロ前（4小節）' },
   gachikoi: { en: 'Long outro or final interlude', ja: 'アウトロ・長い間奏（16〜18小節）' },
-  ginga: { en: '12-bar interlude or outro', ja: '12小節の間奏・アウトロ' },
+  ginga: { en: '12-bar interlude or outro', ja: '間奏（12小節）・アウトロ' },
 };
 
 const P = (s: string) =>
@@ -157,7 +157,7 @@ const CORE: CoreDef[] = [
     extTiming: 10,
     layout: [2, 2, 2, 1],
     extLayout: [2],
-    notes: ['The foundational 8-bar MIX heard at nearly every idol live. Adding Faibo Waipa stretches it to 10 bars.', 'The start takes two bars: five claps, then Shaa Ikuzo. Crowds of the 48 groups open with Aa, Yossha Ikuzo instead.'],
+    notes: ['The basic 8-bar MIX, heard at nearly every idol show. Adding Faibo Waipa makes it 10 bars.', 'The starter call takes two bars: five claps, then Shaa Ikuzo. At shows by AKB48 and its sister groups, crowds open with Aa, Yossha Ikuzo instead.'],
   },
   {
     slug: 'japanese',
@@ -173,7 +173,7 @@ const CORE: CoreDef[] = [
     extTiming: 10,
     extLayout: [2],
     layout: [2, 2, 2, 1],
-    notes: ['Direct Japanese translation of Standard MIX. Usually enters after the first chorus; add Tobi Jokyo for 10 bars.', 'Crowds of the 48 groups open the second MIX with Aa, Mou Iccho Ikuzo instead of Shaa Ikuzo.'],
+    notes: ['A direct Japanese translation of the Standard MIX. Usually called after the 1st chorus. Add Tobi Jokyo to make it 10 bars.', 'At shows by AKB48 and its sister groups, crowds open the second MIX with Aa, Mou Iccho Ikuzo instead of Shaa Ikuzo.'],
   },
   {
     slug: 'ainu-zenkyou',
@@ -186,7 +186,7 @@ const CORE: CoreDef[] = [
     seq: P('チャペ|Chape,アペ|Ape,カラ|Kara,キナ|Kina,ララ|Rara,トゥスケ|Tusuke,ミョーホントゥスケ|Myohontusuke'),
     aliases: ['Ainu MIX', 'Myohon', 'アイヌMIX', 'ミョーホン'],
     layout: [2, 2, 2, 1],
-    notes: ['Standard 8-bar Ainu MIX completing the classic 3-ren trio (Standard → Japanese → Ainu).'],
+    notes: ['The usual 8-bar Ainu MIX. It completes the Big 3: Standard, Japanese, Ainu.'],
   },
   {
     slug: 'ainu',
@@ -198,7 +198,7 @@ const CORE: CoreDef[] = [
     initiatorJp: 'しゃー、行くぞー！',
     seq: P('チャペ|Chape,アペ|Ape,カラ|Kara,キナ|Kina,ララ|Rara,トゥスケ|Tusuke,ウィスペ|Wisupe,ケスィ|Kesui,スィスゥパー|Suisupa'),
     layout: [2, 2, 2, 2, 1],
-    notes: ['The original 10-bar Ainu ending (Wisupe Kesui Suisupa) used when the outro or bridge is longer.'],
+    notes: ['The original 10-bar Ainu MIX, with the ending Wisupe Kesui Suisupa. Used when the outro or bridge is longer.'],
   },
   {
     slug: 'kahen-3ren',
@@ -216,7 +216,7 @@ const CORE: CoreDef[] = [
         '虎タイガー|Tora Taiga,虎タイガー|Tora Taiga,人造繊維|Jinzou Seni,イェッタイガー|Ye-Taiga'
     ),
     layout: [1, 1, 2, 1, 1, 1, 2, 2],
-    notes: ['High-energy 16-bar fusion blending Standard, Japanese, Ainu, and Enchou calls into one continuous run.'],
+    notes: ['A 16-bar MIX that runs Standard, Japanese, Ainu and Enchou calls together without a break.'],
   },
   {
     slug: 'world-chaos',
@@ -247,7 +247,7 @@ const CORE: CoreDef[] = [
     ext: P('あ|A,い|I,し|SHI,て|TE,るー|RU'),
     layout: [1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1],
     extLayout: [4, 1],
-    notes: ['Replace ○○ with your oshi name above. Crowds often yell "Nani nani?" after line 1 and "Zettai kekkon shiyou na!" at the end.'],
+    notes: ['Type your oshi\'s name above to fill in ○○. Crowds often yell "Nani nani?" after line 1 and "Zettai kekkon shiyou na!" at the end.'],
   },
   {
     slug: 'bismarck',
@@ -262,7 +262,7 @@ const CORE: CoreDef[] = [
         'ニーハイオーハイ|Niihai Oohai,缶チューハイ|Kan Chuuhai,ウーロンハイ|Uuronhai,ナチュラルハイ|Nachuraruhai,アイキャンフライ|Ai Kyan Furai'
     ),
     layout: [1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1],
-    notes: ['Classic 12-bar koujou famous over second A-melodies and upbeat bridges.'],
+    notes: ['A classic 12-bar koujou, often called over the 2nd verse or an upbeat bridge.'],
   },
 ];
 

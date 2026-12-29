@@ -4,7 +4,7 @@
 // Body: see parse.js for the chant DSL.
 export const SEED_TEXT: string = String.raw`
 # Myohontusuke Square (Starter Call) / ミョーホントゥスケ広場（発動付き） | Language Variant | 4 | Pre-intro | id=kahen-starter
-> The chant follows the MCH memo's rows. Sho documents 「はい、せーの！」 as an optional pre-intro starter and groups the chant into fewer rows.
+> The line breaks follow the MCH memo. Sho has 「はい、せーの！」 as an optional starter call before the intro and uses fewer lines.
 【発動】はい、せーの！
 ミョーホントゥスケ
 化繊飛除去
@@ -12,21 +12,21 @@ export const SEED_TEXT: string = String.raw`
 ワイパー
 
 # Konton MIX (Foldback ending) / 混沌MIX（折り返しの後半） | Advanced | 0 | After the forward Konton MIX | id=konton-gyaku
-> This is the returning half of the forward-to-reverse foldback: six しょ calls, then 翔襲叉 back through the phrases to ワールドカオス. The standalone reverse form instead starts with 世界混沌 無常 黒雲.
+> This is the second half, where the chant runs backward: six しょ calls, then from 翔襲叉 back to ワールドカオス. On its own, the reverse version starts with 世界混沌 無常 黒雲.
 しょ×4
 しょ×2 翔襲叉
 金剛山 神楽 時雨
 木暮 諸行 ワールドカオス
 
 # Konton MIX (Standalone reverse) / 混沌MIX（単独逆打ち） | Advanced | 10 |  | id=konton-reverse
-> The source documents this reverse as a separate 10-bar option: 「世界混沌」 is the initiator, followed by the reverse sequence.
+> The source lists this reverse as a separate 10-bar version. 「世界混沌」 is the starter call, then the chant runs backward.
 【発動】世界混沌
 無常 黒雲 翔襲叉
 金剛山 神楽 時雨
 木暮 諸行 ワールドカオス
 
 # Hayashi-sensei MIX / 林先生MIX | Basic | 0 |  | pending | id=hayashi
-> Also called 林修MIX. スタンダードMIX usually follows it.
+> Also called 林修MIX. The Standard MIX usually follows it.
 ウリャ オイ ウリャ オイ
 ウリャ オイ ウリャ オイ
 👏 👏 👏 👏
@@ -40,14 +40,14 @@ export const SEED_TEXT: string = String.raw`
 あー！ しゃー！ いくぞ！
 
 # Pan MIX (Short) / パンMIX（短縮） | Theme | 8 |  | id=pan-short
-> Follows the Wiki's four-Pan form. The MCH longer forms start with three Pan calls; Sho also adds 「俺の！」 responses.
+> This version follows the wiki, with four Pan calls. The longer MCH versions start with three, and Sho adds 「俺の！」 responses.
 パン パン パン パン ポケモンパン
 フレッシュブレッド 伊藤パン
 松たか子！ 松たか子
 ヤマザキ春のパンまつり!
 
 # Hindi Accele / ヒンディー（ヒンドゥー）アッチェレ | Advanced | 0 |  | id=hindi-accele
-> Source speed markings by displayed row: row 2 is 2×; row 4 starts at 2× and switches to 4× at バーグ; row 5 is 4×; row 6 is 2× or normal depending on the song.
+> Speed by line, from the source: line 2 is 2×. Line 4 starts at 2× and switches to 4× at バーグ. Line 5 is 4×. Line 6 is 2× or normal speed, depending on the song.
 ケート ニルティヤ パクシー クードナー
 ハターナ ウダーン クリトリマタントゥー カンパン ゴタコー タントゥ サイバラ
 バー アグ バー アグ
@@ -63,7 +63,7 @@ export const SEED_TEXT: string = String.raw`
 トビー エドワード ポッポー
 
 # Thomas MIX (James variant) / トーマスMIX（ジェームス版） | Theme | 0 |  | id=thomas-james
-> The Idol Sengoku Jidai wiki documents ジェームス in the third slot, while the 2025 Onshitsuha roundup uses ヘンリー. These are retained as distinct source versions. Timing is not established here.
+> The Idol Sengoku Jidai wiki has ジェームス in third place, while the 2025 Onshitsuha roundup has ヘンリー. Both are listed here as separate versions. No rhythm yet.
 【発動】出発進行
 トーマス
 ゴードン
@@ -74,12 +74,12 @@ export const SEED_TEXT: string = String.raw`
 ポッポー
 
 # Suirenka Kashou / 睡蓮花歌唱 | Theme | 0 |  | id=suirenka
-> The ranking post gives the prompt and response only; it does not establish timing or placement.
+> The ranking post only gives the call and the response. It doesn't give the rhythm or say when to call it.
 ○○で沸けるの誰ですか？
 俺！×4 ore！×2
 
 # Ginga Koujou (Galaxy Koujou) / 銀河口上 | Koujou | 12 |  | phrases | id=ginga
-> The article describes a 12-bar form and a longer form after the separate うりゃおい/clap starter. Its tentative history links early-2010s use to Idol College's "Seifuku Koi Monogatari" and later use to Nijicon's "Paradoxical Complex"; the author explicitly warns that this history may be inaccurate.
+> The article describes a 12-bar version and a longer one that comes after a separate うりゃおい/clap starter call. It traces the chant to Idol College's "Seifuku Koi Monogatari" in the early 2010s and later to Nijicon's "Paradoxical Complex", but the author warns that this may be wrong.
 銀河に轟く歌声と
 地球に花咲くその笑顔
 お前が好きだと輝き叫ぶ
@@ -88,7 +88,7 @@ export const SEED_TEXT: string = String.raw`
 好きじゃねぇ 愛してる
 
 # Ginga Koujou (Cancel Italian) / 銀河口上キャンセルイタリア | Advanced | 0 |  | phrases | id=ginga-italian
-> The final 愛してる is swapped for the Italian MIX start call (アンディアモ), the usual way Ginga is cancelled into another MIX.
+> The final 愛してる is swapped for the Italian MIX starter call (アンディアモ). This is the usual way to cancel Ginga into another MIX.
 銀河に轟く歌声と
 地球に花咲くその笑顔
 お前が好きだと輝き叫ぶ
@@ -101,7 +101,7 @@ export const SEED_TEXT: string = String.raw`
 アスティラッツィオーネ
 
 # Rascal MIX / ラスカルmix | Theme | 0 |  | id=rascal
-> By Takeutin. "三生オタク" = a fan reborn with every oshi change. 丸の内 is the creator's old Nagoya address. Many derivatives exist (see the Yoji-con list).
+> By Takeutin. "三生オタク" means a fan who is reborn with every new oshi. 丸の内 is where the creator used to live in Nagoya. There are many spin-offs (see the Yoji-con list).
 ラスカルラスカルラスカルラスカル
 あ～👏👏丸の内
 清川みれぴに ゆーほ
@@ -123,7 +123,7 @@ export const SEED_TEXT: string = String.raw`
 たけうちまさや愛してる
 
 # Ultimate Rascal / アルティメットラスカル | Theme | 0 |  | id=rascal-ultimate
-> Identical text is circulated as "Captain Rascals" (キャプテンラスカルズ).
+> The same chant is also known as "Captain Rascals" (キャプテンラスカルズ).
 言いたいことがファイボラスカル
 やっぱりまさやはグリフィンタイガー
 アクシオチャペアペ丸の内
@@ -134,7 +134,7 @@ export const SEED_TEXT: string = String.raw`
 たけうちまさやでイェッタイガー
 
 # Yoruba MIX / ヨルバ語mix | Language Variant | 0 |  | id=yoruba
-> Yoruba is spoken in south-west Nigeria. Its "除去" slot is ヨ, which makes the reverse form (Gachikoi Yoruba) slot neatly into a Gachi Koi cancel.
+> Yoruba is spoken in southwest Nigeria. In this MIX, "除去" becomes ヨ, so the reverse version (Gachikoi Yoruba) starts on ヨ and fits neatly into a Gachi Koi cancel.
 【発動】エジェカロ
 アモテクン イナ イシェオウォエニヤン
 オウ オビンリンオルウェオミ イジヤ
@@ -162,7 +162,7 @@ export const SEED_TEXT: string = String.raw`
 イラウォプレイアデス オルンイラウォ
 
 # Gachikoi Yoruba (Gyaku-uchi) / ガチ恋ヨルバ（逆打ち） | Advanced | 0 |  | id=yoruba-gachikoi
-> Cancel at 「やっぱり○○は可愛いヨ」: the Yoruba reverse starts on that ヨ. The article describes this transition as particularly smooth; its comparison with other language cancels is subjective.
+> Cancel at 「やっぱり○○は可愛いヨ」: the Yoruba reverse starts on that ヨ. The article's author finds this smoother than cancels into other languages.
 言いたいことがあるんだよ
 やっぱり○○は可愛いヨ
 フォ オウケミカリ イジヤ
@@ -360,7 +360,7 @@ export const SEED_TEXT: string = String.raw`
 [ナルダ ファボリアスター]
 
 # Takemin Original Perfect / タケミンオリジナルパーフェクト | Advanced | 0 |  | id=takemin
-> Timing unconfirmed in the source memo.
+> The source memo isn't sure about the rhythm.
 【発動】ジャージャー
 ファイボ ワイパー
 ヘルテイ カイザー
@@ -485,7 +485,7 @@ export const SEED_TEXT: string = String.raw`
 ハリケーン
 
 # Hogwarts MIX / ホグワーツ | Theme | 16 |  | id=hogwarts
-> Uses the MCH memo's line breaks. The article and Sho group some calls into fewer rows; Sho uses two claps before Gryffindor, while MCH and the article use one.
+> The line breaks follow the MCH memo. The article and Sho use fewer lines. Sho has two claps before Gryffindor, while MCH and the article have one.
 マルフォイ マルフォイ
 マルフォイ マルフォイ
 あーーー 👏
@@ -529,7 +529,7 @@ export const SEED_TEXT: string = String.raw`
 イェッタイガー
 
 # Japanese 3x-speed Kahen / ジャパニーズ3倍速可変 | Advanced | 0 |  | b2 | id=jp-3x
-> Called "3x" but only reaches roughly 1.5–2.0x in practice.
+> It's called "3×", but in practice it only gets to about 1.5–2×.
 海女虎人造(あまとらじんぞう)
 海女虎化繊(あまとらかせん)
 除去虎人造(じょきょとらじんぞう)
@@ -727,7 +727,7 @@ export const SEED_TEXT: string = String.raw`
 ストライパー
 
 # Chikipa MIX / チキパ | Theme | 0 |  | id=chikipa
-> The MCH form combines Latolata and Sagozo sections and includes eight 栄養 calls. The Wiki lists separate Latolata-full, Sagozo, 3-ren, Perfect, and variable forms. Timing is not established for this transcription.
+> The MCH version combines the Latolata and Sagozo parts and has eight 栄養 calls. The wiki lists Latolata-full, Sagozo, 3-ren, Perfect and Kahen as separate versions. No rhythm yet.
 ライオン トラ
 チーター
 ラタラタ ラトラーター
@@ -893,7 +893,7 @@ export const SEED_TEXT: string = String.raw`
 今でしょう？
 あー 👏 👏
 しゃー行くぞ
-> (⇒各種MIX)
+> Leads into any MIX (⇒各種MIX)
 
 # Yoshi Ikuzo / 吉幾三 | Theme | 0 |  | id=yoshiikuzo
 【発動】吉幾三
@@ -926,12 +926,12 @@ export const SEED_TEXT: string = String.raw`
 こー]
 
 # Encore Call / アンコール | Basic | 0 |  | id=encore
-> (各種MIX⇒)
+> Comes after any MIX (各種MIX⇒)
 アンコール
 アンコール
 アンコール
 しゃー行くぞ
-> (⇒各種MIX)
+> Leads into any MIX (⇒各種MIX)
 
 # Zettai Ryouiki / 絶対領域なやつ | Koujou | 0 |  | phrases | id=zettai
 完！ 全！
@@ -1070,7 +1070,7 @@ export const SEED_TEXT: string = String.raw`
 農場
 
 # Accele Finale Japa Kahen / アッチェレ終幕ジャパ可変 | Advanced | 16 |  | b4 | id=accele
-> Uses the MCH chant rows. Its speed markers apply to displayed rows 8–10 at 4×, not to the whole chant. The article groups calls differently and marks separate 2×, 4×, and song-dependent passages. Slower delivery can extend the 16-bar form by two or more bars.
+> The line breaks follow the MCH memo. Its 4× mark is only for lines 8–10, not the whole chant. The article splits the calls differently: some parts are 2×, some are 4×, and some depend on the song. Called more slowly, the 16-bar version can run two or more bars longer.
 農場 舞
 海鵜 跳
 除去 飛 化繊 振動
@@ -1230,7 +1230,7 @@ We are 蜂蜜
 ここから先は
 また後で
 ま た あ と でー
-> (⇒落ちサビ)
+> Leads into the ochisabi (⇒落ちサビ)
 世界で一番愛してる
 
 # Manekecha Kimi ga Waraeba / まねケチャ君が笑えば（深瀬加入期） | Koujou | 0 |  | phrases | id=manekecha-kimi
@@ -1371,7 +1371,7 @@ BANZAI JAPANの
 よっしゃ行くぞ
 
 # Camoufla Koi no Mahou / カモフラ恋の魔法 | Koujou | 0 |  | phrases | id=camoufla
-> After the opening chorus: まだまだ解けない 恋の魔法. After the first chorus: そろそろ解けるよ 恋の魔法. After the final chorus: やっぱり解けない 恋の魔法. These placements are specific to this source's song call.
+> After the opening chorus: まだまだ解けない 恋の魔法. After the 1st chorus: そろそろ解けるよ 恋の魔法. After the final chorus: やっぱり解けない 恋の魔法. These lines are for one song only, the one in the source.
 まだまだ解けない
 恋の魔法
 
@@ -1406,7 +1406,7 @@ BANZAI JAPANの
 人生歩もう
 世界で一番
 しゃー行くぞ
-> (⇒アイヌ)
+> Leads into the Ainu MIX (⇒アイヌ)
 
 # Mikeneko (Rebuild) / 三毛猫（リビルド中） | Koujou | 0 |  | phrases | id=mikeneko-rebuild
 言いたいことが
@@ -1433,7 +1433,7 @@ BANZAI JAPANの
 人生歩もう
 世界で一番
 しゃー行くぞ
-> (⇒アイヌ)
+> Leads into the Ainu MIX (⇒アイヌ)
 
 # Fever Call / フィーバーコール | Theme | 0 |  | id=chape-tora
 チャペ虎タイガー

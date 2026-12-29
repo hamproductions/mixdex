@@ -16,8 +16,8 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 async function app() {
   const [c, p] = await open('app');
   await p.goto(NEW + '#/codex?mix=kahen-3ren'); await ready(p); await p.waitForTimeout(1200);
-  await p.getByRole('button', { name: 'リズム再生' }).tap(); await p.waitForTimeout(3000); ok('plays with sound', (await p.evaluate(() => __lv())) > 0.05);
-  await p.locator('dialog .select-none button').nth(1).tap(); await p.waitForTimeout(2500); ok('one tap repeats a line', p.url().includes('line=2') && (await see(p)).includes('くり返し中'));
+  await p.getByRole('button', { name: 'リズムを再生' }).tap(); await p.waitForTimeout(3000); ok('plays with sound', (await p.evaluate(() => __lv())) > 0.05);
+  await p.locator('dialog .select-none button').nth(1).tap(); await p.waitForTimeout(2500); ok('one tap repeats a line', p.url().includes('line=2') && (await see(p)).includes('繰り返し中'));
   await p.getByRole('button', { name: /速さ/ }).tap(); await p.waitForTimeout(3500); ok('speed changes, still sound', p.url().includes('speed=50') && (await p.evaluate(() => __lv())) > 0.05);
   await p.screenshot({ path: `${engine}-phone.png` }); await p.getByRole('button', { name: '止める' }).tap();
   await p.locator('dialog details summary').first().click(); await p.getByRole('button', { name: '共有' }).tap(); await p.waitForTimeout(400);
@@ -26,7 +26,7 @@ async function app() {
   await p.waitForTimeout(1500); const reg = await sws(p); ok('worker of the new address runs', reg.some((r) => r.startsWith('/mixdex/ activ')), reg.join());
   await p.setViewportSize({ width: 1280, height: 800 }); await p.goto('about:blank'); await p.goto(NEW + '#/codex?mix=standard'); await ready(p); await p.waitForTimeout(800); await p.screenshot({ path: `${engine}-desk.png` }); ok('computer size, no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await p.goto('about:blank'); await c.setOffline(true); await p.goto(NEW + '#/codex?mix=kahen-3ren&speed=50').catch((e) => console.log(String(e).slice(0, 90))); const off = await ready(p).then(() => true, () => false); ok('opens without a connection', off);
-  if (off) { await p.waitForTimeout(600); await p.setViewportSize({ width: 390, height: 760 }); await p.getByRole('button', { name: 'リズム再生' }).click(); await p.waitForTimeout(4200); ok('a voice heard before plays without a connection', (await p.evaluate(() => __lv())) > 0.05); }
+  if (off) { await p.waitForTimeout(600); await p.setViewportSize({ width: 390, height: 760 }); await p.getByRole('button', { name: 'リズムを再生' }).click(); await p.waitForTimeout(4200); ok('a voice heard before plays without a connection', (await p.evaluate(() => __lv())) > 0.05); }
   await c.setOffline(false); ok('no errors on the page', p.errors.length === 0, p.errors.join('; ')); await c.close();
 }
 async function move() {
