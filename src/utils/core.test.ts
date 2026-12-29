@@ -148,6 +148,20 @@ test('Order Builder window and multi-MIX Quick Quiz produce valid drills for any
   assert.ok(plain.includes('Tiger'));
 });
 
+test('a phrase that is also the end of a longer one has one right answer in the quiz', () => {
+  const eto = CATALOG.find((m) => m.slug === 'eto')!;
+  const said = `・${eto.sequence.join('・')}・`;
+  for (let round = 1; round < 400; round++) {
+    let seed = round * 7919;
+    const rng = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+    for (const { id, promptJp, answer, options } of buildQuizQuestions([eto], CATALOG, 20, rng)) {
+      if (id.endsWith(':0')) continue;
+      const right = options.filter(({ jp }) => said.includes(`・${promptJp}・${jp}・`));
+      assert.deepEqual(right, [answer], `after ${promptJp}`);
+    }
+  }
+});
+
 test('a quiz question has one right answer, also when MIXes begin with the same words', () => {
   const starts = (long: string, short: string) => `${long}・`.startsWith(`${short}・`);
   for (const slug of ['japanese', 'jp-gyaku', 'jp-short', 'standard', 'pokemon', 'chikipa-3ren']) {

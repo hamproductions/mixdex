@@ -244,12 +244,15 @@ export function buildQuizQuestions(
 
     const promptOf = (i: number) =>
       i === 0 ? mix.initiatorJp || mix.jp || mix.name : chunks[i - 1].jp;
+    /** The prompt can also be the end of a longer phrase, or of several. What follows there is right too. */
+    const saidBefore = (i: number) =>
+      `・${i === 0 ? promptOf(0) : chunks.slice(0, i).map(({ jp }) => jp).join('・')}`;
 
     for (const i of stepIndices) {
       const answerChunk = chunks[i];
       const promptJp = promptOf(i);
       const promptRo = i === 0 ? mix.initiator || mix.name : chunks[i - 1].ro;
-      const followers = chunks.filter((_, j) => promptOf(j) === promptJp);
+      const followers = chunks.filter((_, j) => saidBefore(j).endsWith(`・${promptJp}`));
       const seenJp = new Set([promptJp, ...followers.map((c) => c.jp)]);
       const seenRo = new Set([promptRo, ...followers.map((c) => c.ro)].map(compactRo));
       const distractors: QuizOption[] = [];
