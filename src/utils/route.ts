@@ -36,12 +36,21 @@ function parseLine(value: string | null): number | undefined {
   return line > 0 ? line - 1 : undefined;
 }
 
+/** Chat apps cut links off, and half an escape such as `50%` cannot be decoded. */
+function decodePath(path: string): string {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
+}
+
 export function parseRoute(hash: string): Route {
   const raw = hash.replace(/^#\/?/, '');
   const [pathPart, queryPart] = raw.split('?');
   const params = new URLSearchParams(queryPart || '');
   const isOldBookmarksLink = params.get('panel') === 'bookmarks' || params.get('cat') === 'saved';
-  const [seg1, seg2] = decodeURIComponent(pathPart || '').split('/');
+  const [seg1, seg2] = decodePath(pathPart || '').split('/');
 
   const langParam = params.get('lang');
   const panelParam = params.get('panel');

@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { CATALOG, groupFamilies, getFamilyVariants } from '../data/catalog';
 import { parseBody, rowsOf } from '../data/parse';
 import { endingStart, RHYTHMS, rhythmOf, rhythmRows, voiceFile } from '../data/rhythm';
+import { parseRoute } from './route';
 import { filterFamilyGroups } from './search';
+import { loadPrefs, savePrefs } from './storage';
 import {
   applyOshiName,
   buildGapIndices,
@@ -190,5 +192,32 @@ test('every MIX with a written start calls it before the first beat', () => {
     assert.ok(first.start < 0 && first.end <= 0, mix.slug);
     const early = first.start - first.head;
     assert.ok(early + rhythmOf(mix)!.lead >= 0, `${mix.slug} starts before its voice file`);
+  }
+});
+
+test('a link that was cut off still opens', () => {
+  assert.equal(parseRoute('#/mix/50%').mix, '50%');
+  assert.equal(parseRoute('#/mix/%E3%82%A2').mix, 'ア');
+});
+
+test('savePrefs says when the browser is full and keeps what was saved before', () => {
+  const entries = new Map<string, string>();
+  let full = false;
+  const localStorage = {
+    getItem: (key: string) => entries.get(key) ?? null,
+    setItem: (key: string, text: string) => {
+      if (full) throw new DOMException('full', 'QuotaExceededError');
+      entries.set(key, text);
+    },
+  };
+  Object.assign(globalThis, { window: { localStorage } });
+  try {
+    const prefs = loadPrefs();
+    assert.equal(savePrefs({ ...prefs, progress: { standard: 'learned' } }), true);
+    full = true;
+    assert.equal(savePrefs({ ...prefs, progress: { japanese: 'learned' } }), false);
+    assert.deepEqual(loadPrefs().progress, { standard: 'learned' });
+  } finally {
+    delete (globalThis as { window?: unknown }).window;
   }
 });

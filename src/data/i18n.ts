@@ -109,6 +109,7 @@ const DICT = {
     close: 'Close',
     cancel: 'Cancel',
     undo: 'Undo',
+    saveFailed: 'Not saved. This browser has no space left for the site.',
     // Learning status
     statusLabel: 'Your progress',
     learning: 'Learning',
@@ -315,6 +316,7 @@ const DICT = {
     close: '閉じる',
     cancel: 'キャンセル',
     undo: '元に戻す',
+    saveFailed: '保存できませんでした。ブラウザの保存領域がいっぱいです。',
     // Learning status
     statusLabel: '自分の進み具合',
     learning: '練習中',

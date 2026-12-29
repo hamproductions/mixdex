@@ -129,11 +129,13 @@ export function watchPrefs(onChange: () => void): () => void {
   };
 }
 
-export function savePrefs(prefs: StoredPrefs): void {
-  if (typeof window === 'undefined') return;
+/** Answers false when the browser has no space left or allows no storage. */
+export function savePrefs(prefs: StoredPrefs): boolean {
+  if (typeof window === 'undefined') return true;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    return true;
   } catch {
-    // Ignore storage quota / private-mode errors
+    return false;
   }
 }

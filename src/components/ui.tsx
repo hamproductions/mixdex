@@ -390,7 +390,7 @@ export function ProgressBar({ label, value, total }: { label: string; value: num
 
 export interface ToastMessage {
   text: string;
-  onUndo: () => void;
+  onUndo?: () => void;
 }
 
 export function Toast({ toast, onDone }: { toast: ToastMessage | null; onDone: () => void }) {
@@ -414,19 +414,21 @@ export function Toast({ toast, onDone }: { toast: ToastMessage | null; onDone: (
           onPointerLeave={() => setHeld(false)}
           onFocus={() => setHeld(true)}
           onBlur={() => setHeld(false)}
-          className="pointer-events-auto flex max-w-full items-center gap-2 rounded-lg bg-ink py-1 pl-4 pr-1 text-sm text-canvas"
+          className={`pointer-events-auto flex max-w-full items-center gap-2 rounded-lg bg-ink pl-4 text-sm text-canvas ${toast.onUndo ? 'py-1 pr-1' : 'py-3 pr-4'}`}
         >
-          <span className="truncate">{toast.text}</span>
-          <button
-            type="button"
-            onClick={() => {
-              toast.onUndo();
-              onDone();
-            }}
-            className="ctl shrink-0 rounded-md px-3 font-bold underline underline-offset-4"
-          >
-            {d.undo}
-          </button>
+          <span className={toast.onUndo ? 'truncate' : ''}>{toast.text}</span>
+          {toast.onUndo && (
+            <button
+              type="button"
+              onClick={() => {
+                toast.onUndo?.();
+                onDone();
+              }}
+              className="ctl shrink-0 rounded-md px-3 font-bold underline underline-offset-4"
+            >
+              {d.undo}
+            </button>
+          )}
         </div>
       )}
     </div>

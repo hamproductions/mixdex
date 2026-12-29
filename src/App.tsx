@@ -45,12 +45,18 @@ export default function App() {
 
   const selectedMix = route.mix ? findMix(route.mix) : undefined;
 
-  useEffect(() => savePrefs(prefs), [prefs]);
+  const unsavedRef = useRef(false);
+  useEffect(() => {
+    const saved = savePrefs(prefs);
+    if (!saved && !unsavedRef.current) setToast({ text: getDict(prefs.lang).saveFailed });
+    unsavedRef.current = !saved;
+  }, [prefs]);
 
   useEffect(
     () =>
       watchPrefs(() =>
         setPrefs((current) => {
+          if (unsavedRef.current) return { ...current };
           const saved = loadPrefs();
           return JSON.stringify(saved) === JSON.stringify(current) ? current : saved;
         })
