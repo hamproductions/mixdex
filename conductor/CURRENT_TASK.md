@@ -2,7 +2,9 @@
 
 ## Now: the move to this repository (2026-12-29)
 
-MIXDEX leaves `vibe-code-creations/mixdex/` for https://hamproductions.github.io/mixdex/. The same app, no new functions and no new look. Order: the new address up and checked, then the old one becomes a forwarding page. Steps and way back: `docs/moving-an-app.md`.
+MIXDEX leaves `vibe-code-creations/mixdex/` for https://hamproductions.github.io/mixdex/. The same app, no new functions and no new look. The new address is up since 14:39, the old one forwards since 15:39 (`33c2b63` in vibe-code-creations, way back: revert it). Steps: `docs/moving-an-app.md`.
+
+Still to do elsewhere: personal.ham-san.net has the old address registered and builds its copy from the old folder. Until that changes, `publicUrl` in `src/personal/account.tsx` keeps the old address on purpose.
 
 # Measured rhythm
 

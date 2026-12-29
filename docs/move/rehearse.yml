@@ -1,0 +1,39 @@
+name: Rehearse the move
+on:
+  push:
+    branches: [move-check]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.engine == 'webkit' && 'macos-latest' || 'ubuntu-latest' }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+        place: [rehearsal, live]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        if: matrix.place == 'rehearsal'
+        with:
+          repository: hamproductions/vibe-code-creations
+          ref: 27d97ce84fb382ee4267a49d946ffb0e75e2266c
+          path: vcc
+          sparse-checkout: mixdex
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: (command -v ffmpeg || (command -v brew && HOMEBREW_NO_AUTO_UPDATE=1 brew install -q ffmpeg) || sudo apt-get install -y -q ffmpeg) > /dev/null && cd move && npm init -y > /dev/null && npm i playwright@latest --no-audit --no-fund && npx playwright install --with-deps ${{ matrix.engine }} > /dev/null
+      - if: matrix.place == 'rehearsal'
+        run: |
+          cd move && (OLD_APP=$PWD/../vcc/mixdex node local.mjs > server.log 2>&1 &) && sleep 2
+          node e2e.mjs ${{ matrix.engine }} http://127.0.0.1:4183 app,move,flash
+      - if: matrix.place == 'live'
+        run: cd move && node e2e.mjs ${{ matrix.engine }} https://hamproductions.github.io app,move,flash
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ${{ matrix.engine }}-${{ matrix.place }}
+          path: move/*.png
