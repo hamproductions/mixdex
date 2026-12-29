@@ -30,6 +30,6 @@ Revert the switching commit in vibe-code-creations. The old app is back at the o
 - Wait until the old worker is `activated` before switching in a test. Otherwise the test is about a browser that never had an offline copy.
 - A settings check has to come before the test opens links like `?lang=en`. Those change the settings themselves, as they should.
 - Set the background colour before `location.replace`. The other way round Safari's engine shows a few white frames in dark mode.
-- GitHub's machines: a browser download can hang, so `install.mjs` tries again. The arm64 Macs can be booked out for a long time; `macos-15-intel` started at once.
+- GitHub's machines: a browser download can hang, so `install.mjs` tries again. A Mac can take 10 minutes to come, and once none came at all: start again. `macos-15-intel` starts at once but compiles ffmpeg for more than 10 minutes.
 - Compare a flash with an ordinary opening of the new address, and make sure the film shows the app at all.
 - Offline and never been at the new address: the forwarding worker shows a short page that says to open it once with a connection.

@@ -4,6 +4,8 @@
 
 MIXDEX leaves `vibe-code-creations/mixdex/` for https://hamproductions.github.io/mixdex/. The same app, no new functions and no new look. The new address is up since 14:39, the old one forwards since 15:39 (`33c2b63` in vibe-code-creations, way back: revert it). Steps: `docs/moving-an-app.md`.
 
+Checked on the real addresses: Chrome 17 of 17, WebKit 15 of 15. The film for flashes ran in the rehearsal in both engines, with the same two files. No real iPhone yet.
+
 Still to do elsewhere: personal.ham-san.net has the old address registered and builds its copy from the old folder. Until that changes, `publicUrl` in `src/personal/account.tsx` keeps the old address on purpose.
 
 # Measured rhythm
