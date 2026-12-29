@@ -6,6 +6,8 @@ import type { Clip } from '../utils/youtubeClip';
 
 export type RhythmSource = 'clicks' | 'video';
 
+const VOICE_WAIT_MS = 4000;
+
 const voices = new Map<string, Promise<AudioBuffer | null>>();
 
 /** Without its voice file the rhythm still plays, as clicks. */
@@ -17,6 +19,10 @@ function loadVoice(url: string): Promise<AudioBuffer | null> {
   void loading.then((clip) => clip || voices.delete(url));
   return loading;
 }
+
+/** With a poor connection the clicks begin alone, and the voice joins the next time. */
+const inTime = <T>(loading: Promise<T>): Promise<T | null> =>
+  Promise.race([loading, new Promise<null>((resolve) => setTimeout(resolve, VOICE_WAIT_MS, null))]);
 
 /** One clock for the words: the click track or the video, whichever is playing. */
 export function useRhythm(
@@ -48,7 +54,7 @@ export function useRhythm(
     player.current?.stop();
     audioEngine.unlock();
     setSource('clicks');
-    const voice = voiceUrl ? await loadVoice(voiceUrl) : null;
+    const voice = voiceUrl ? await inTime(loadVoice(voiceUrl)) : null;
     if (mine !== request.current) return;
     const range = { start, end, from, to, until, loop };
     const started = player.current?.play(rhythm, range, rate, voice, () => setSource(null));
