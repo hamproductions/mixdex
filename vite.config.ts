@@ -12,8 +12,6 @@ export default defineConfig({
     },
   },
   build: {
-    // The signed-in build is served from another address and must not replace the public files in this repository.
-    outDir: process.env.VITE_PERSONAL ? 'dist-personal' : '..',
-    emptyOutDir: false,
+    outDir: process.env.VITE_PERSONAL ? 'dist-personal' : 'dist',
   },
 });

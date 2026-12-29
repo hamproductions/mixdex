@@ -1,4 +1,5 @@
-const CACHE = 'mixdex-offline-v1';
+// Shares its origin with the old address, whose worker deletes every other cache that starts with "mixdex-".
+const CACHE = 'mixdex:offline-v1';
 const HOME = new URL('./', self.registration.scope).href;
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const SLOW_MS = 3000;
@@ -63,7 +64,7 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((names) =>
-        Promise.all(names.filter((name) => name.startsWith('mixdex-') && name !== CACHE).map((name) => caches.delete(name)))
+        Promise.all(names.filter((name) => name.startsWith('mixdex:') && name !== CACHE).map((name) => caches.delete(name)))
       )
       .then(() => self.clients.claim())
   );

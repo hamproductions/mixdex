@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000",
-    "build": "rm -rf ../assets && vite build",
+    "build": "vite build",
     "build:personal": "VITE_PERSONAL=1 vite build",
     "preview": "vite preview",
-    "lint": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
