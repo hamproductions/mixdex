@@ -132,7 +132,10 @@ export function RhythmChant({ mix, rhythm, loopRow, onLoopRow, beat, playing, fo
       if (active !== shown && active >= 0) {
         shown = active;
         if (follow && !held.current) {
-          heads[active].closest('button')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          heads[active].closest('button')?.scrollIntoView({
+            block: 'nearest',
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          });
         }
       }
     };

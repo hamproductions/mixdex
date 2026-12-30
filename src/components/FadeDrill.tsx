@@ -6,7 +6,8 @@ import { useDisplay } from '../display';
 import { lastInputWasPointer } from '../hooks/lastInput';
 import { useHotkeys } from '../hooks/useHotkeys';
 import { useCalledToken } from '../hooks/useRhythm';
-import { buildGapIndices } from '../utils/practiceLogic';
+import { useSpoken } from '../hooks/useSpoken';
+import { applyOshiName, buildGapIndices } from '../utils/practiceLogic';
 import type { FadeLevel, LearnStatus, MixItem, RhythmSpeed } from '../types';
 import { ChantStage, StarterCall } from './chant';
 import { DrillCard, KeyTip, MixHeader, type QueueState } from './drill';
@@ -37,7 +38,8 @@ export function FadeDrill({
   speed,
   onChangeSpeed,
 }: FadeDrillProps) {
-  const { d } = useDisplay();
+  const { d, scriptMode, oshiName } = useDisplay();
+  const { region, say } = useSpoken();
   const [fadeLevel, setFadeLevel] = useState(firstLevel);
   const [gapSeed, setGapSeed] = useState(1);
   const [peeked, setPeeked] = useState<Set<number>>(() => new Set());
@@ -68,12 +70,17 @@ export function FadeDrill({
     setPeeked((prev) => (prev.has(calledIndex) ? prev : new Set(prev).add(calledIndex)));
   }, [calledIndex]);
 
-  const togglePeek = (index: number) =>
+  const togglePeek = (index: number) => {
+    const isRomaji = scriptMode === 'romaji';
+    const readings = includeExt ? [...mix.reading, ...mix.extReading] : mix.reading;
+    const word = applyOshiName((isRomaji ? readings : tokens)[index], oshiName);
+    say(peeked.has(index) ? '' : <span lang={isRomaji ? undefined : 'ja'}>{word}</span>);
     setPeeked((prev) => {
       const next = new Set(prev);
       if (!next.delete(index)) next.add(index);
       return next;
     });
+  };
 
   const revealNext = () => {
     if (nextHidden !== undefined) togglePeek(nextHidden);
@@ -203,6 +210,7 @@ export function FadeDrill({
         onTogglePeek={togglePeek}
         calledIndex={calledIndex}
       />
+      {region}
       {hidden.length > 0 && <KeyTip keys={d.fadeTipKey}>{d.fadeTip}</KeyTip>}
     </DrillCard>
   );

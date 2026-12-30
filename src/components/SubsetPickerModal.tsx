@@ -85,6 +85,9 @@ export function SubsetPickerModal({
     >
       <div className="sticky top-0 z-10 border-b border-line bg-canvas px-4 pt-3 sm:px-6">
         <SearchField label={d.pickerSearchPlaceholder} value={query} onChange={setQuery} />
+        <p role="status" className="sr-only">
+          {(query.trim() || filter !== 'all') && d.resultCount(visible.length, CATALOG.length)}
+        </p>
         <ScrollRow label={d.catLabel} className="mt-1.5 sm:-mx-6 sm:px-6">
           {FILTERS.map((f) => (
             <Chip
@@ -133,7 +136,7 @@ export function SubsetPickerModal({
               <li key={mix.slug}>
                 <label
                   className={cx(
-                    'flex min-h-14 items-center gap-3 rounded-lg px-2 py-1.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-accent',
+                    'relative flex min-h-14 items-center gap-3 rounded-lg px-2 py-1.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-accent',
                     checked ? 'bg-sunken' : 'hover:bg-sunken/60'
                   )}
                 >

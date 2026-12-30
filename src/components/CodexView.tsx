@@ -59,7 +59,7 @@ export function CodexView({
 
   return (
     <>
-      <h1 className="sr-only">{d.codexTitle}</h1>
+      <h1 tabIndex={-1} className="sr-only">{d.codexTitle}</h1>
       <LibraryToolbar
         query={query}
         onChangeQuery={onChangeQuery}
@@ -74,7 +74,7 @@ export function CodexView({
               </Chip>
             ))}
           </ScrollRow>
-          <p role="status" className="hidden shrink-0 text-xs tabular-nums text-ink-3 md:block">
+          <p role="status" className="shrink-0 text-xs tabular-nums text-ink-3 max-md:sr-only">
             {d.resultCount(hits.length, FAMILY_GROUPS.length)}
           </p>
         </div>

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Check, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Lightbulb, X } from 'lucide-react';
 import { mixSubtitle, mixTitle } from '../data/i18n';
 import { useDisplay } from '../display';
 import type { MixItem } from '../types';
@@ -106,6 +106,9 @@ export function MixHeader({
   );
 }
 
+/** The button that takes the focus is described by the result, so that a screen reader says both. */
+export const RESULT_ID = 'drill-result';
+
 export function DrillResult({
   title,
   detail,
@@ -122,7 +125,7 @@ export function DrillResult({
       <span className="mb-2 flex size-10 items-center justify-center rounded-full bg-ok-tint text-ok">
         <Check className="size-5 stroke-[3]" aria-hidden="true" />
       </span>
-      <div role="status">
+      <div id={RESULT_ID}>
         <h2 className="text-xl font-extrabold tracking-tight">{title}</h2>
         <p className="mt-1 text-sm tabular-nums text-ink-2">{detail}</p>
       </div>
@@ -171,6 +174,7 @@ export function AnswerButton({
       </span>
       <span className="min-w-0 flex-1">{children}</span>
       {tone === 'right' && <Check className="size-5 shrink-0 text-ok" aria-hidden="true" />}
+      {tone === 'hint' && <Lightbulb className="size-5 shrink-0 text-warn" aria-hidden="true" />}
       {tone === 'wrong' && <X className="size-5 shrink-0 text-accent" aria-hidden="true" />}
     </button>
   );
@@ -182,5 +186,21 @@ export function KeyTip({ children, keys }: { children?: ReactNode; keys: string 
       {children}
       <span className="hidden md:pointer-fine:inline"> {keys}</span>
     </p>
+  );
+}
+
+/** Number keys answer from anywhere on the page, so somebody who steers by voice can turn them off. */
+export function ShortcutTip({ keys }: { keys: string }) {
+  const { shortcuts, setShortcuts } = useDisplay();
+  return (
+    <label className="hidden items-center gap-1.5 text-xs text-ink-3 any-pointer-fine:inline-flex">
+      <input
+        type="checkbox"
+        checked={shortcuts}
+        onChange={(e) => setShortcuts(e.target.checked)}
+        className="size-4 accent-accent-fill"
+      />
+      {keys}
+    </label>
   );
 }

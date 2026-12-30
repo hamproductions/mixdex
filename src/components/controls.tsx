@@ -13,7 +13,7 @@ export function ScriptToggle() {
       options={[
         { value: 'paired', label: d.scriptPaired },
         { value: 'romaji', label: d.scriptRomaji },
-        { value: 'jp', label: d.scriptJp },
+        { value: 'jp', label: d.scriptJp, lang: 'ja' },
       ]}
     />
   );

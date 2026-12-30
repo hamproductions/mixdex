@@ -21,6 +21,7 @@ export interface StoredPrefs {
   customSlugs: string[];
   fadeLevel: FadeLevel;
   muted: boolean;
+  shortcuts: boolean;
 }
 
 interface LegacyPrefs {
@@ -72,6 +73,7 @@ const DEFAULT_PREFS: StoredPrefs = {
   customSlugs: [],
   fadeLevel: 'hints',
   muted: false,
+  shortcuts: true,
 };
 
 export function loadPrefs(): StoredPrefs {
@@ -105,6 +107,7 @@ export function loadPrefs(): StoredPrefs {
         ? (parsed.fadeLevel as FadeLevel)
         : 'hints',
       muted: parsed.muted === true,
+      shortcuts: parsed.shortcuts !== false,
     };
   } catch {
     return detected;

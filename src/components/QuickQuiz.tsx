@@ -3,13 +3,13 @@ import { CircleCheck, CircleX, RotateCcw } from 'lucide-react';
 import { CATALOG } from '../data/catalog';
 import { mixTitle } from '../data/i18n';
 import { useDisplay } from '../display';
-import { useHotkeys } from '../hooks/useHotkeys';
+import { useShortcuts } from '../hooks/useShortcuts';
 import { audioEngine } from '../utils/audioEngine';
 import { buildQuizQuestions, type QuizOption, type QuizQuestion } from '../utils/practiceLogic';
 import type { MixItem } from '../types';
 import { TokenText } from './chant';
 import { SoundToggle } from './controls';
-import { AnswerButton, DrillCard, DrillResult, KeyTip } from './drill';
+import { AnswerButton, DrillCard, DrillResult, RESULT_ID, ShortcutTip } from './drill';
 import { Button, EmptyState } from './ui';
 
 interface QuickQuizProps {
@@ -48,7 +48,11 @@ function QuizText({ jp, ro, isTitle }: { jp: string; ro: string; isTitle: boolea
   return (
     <span className="flex flex-col">
       <span className="font-extrabold leading-tight">{title}</span>
-      {other !== title && <span className="mt-0.5 text-xs font-medium opacity-75">{other}</span>}
+      {other !== title && (
+        <span lang={lang === 'ja' ? 'en' : 'ja'} className="mt-0.5 text-xs font-medium opacity-75">
+          {other}
+        </span>
+      )}
     </span>
   );
 }
@@ -114,7 +118,7 @@ function QuizRound({
     headingRef.current?.focus({ preventScroll: true });
   }, [index, focusOnStart]);
 
-  useHotkeys((e) => {
+  useShortcuts((e) => {
     const option = question.options[Number(e.key) - 1];
     if (!option) return;
     e.preventDefault();
@@ -130,7 +134,7 @@ function QuizRound({
               {d.quizRetryMissed(missed.length)}
             </Button>
           )}
-          <Button variant="primary" autoFocus onClick={onNewRound}>
+          <Button variant="primary" autoFocus aria-describedby={RESULT_ID} onClick={onNewRound}>
             {d.quizNewRound}
           </Button>
         </DrillResult>
@@ -209,7 +213,7 @@ function QuizRound({
       </div>
 
       <div className="flex min-h-11 items-center justify-between gap-3">
-        {!picked && <KeyTip keys={d.quizTipKey} />}
+        {!picked && <ShortcutTip keys={d.quizTipKey} />}
         <div role="status" className="min-w-0 text-sm font-semibold">
           {picked &&
             (isRight ? (

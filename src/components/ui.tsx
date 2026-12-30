@@ -76,6 +76,7 @@ export function IconButton({
 export interface SegmentOption<T extends string> {
   value: T;
   label: string;
+  lang?: string;
   icon?: LucideIcon;
   iconOnly?: boolean;
 }
@@ -99,12 +100,13 @@ export function Segmented<T extends string>({
       aria-label={label}
       className={cx('inline-flex rounded-lg bg-sunken px-0.5', stretch && 'w-full')}
     >
-      {options.map(({ value: option, label: text, icon: Icon, iconOnly }) => {
+      {options.map(({ value: option, label: text, lang, icon: Icon, iconOnly }) => {
         const active = option === value;
         return (
           <button
             key={option}
             type="button"
+            lang={lang}
             aria-pressed={active}
             aria-label={iconOnly ? text : undefined}
             title={iconOnly ? text : undefined}

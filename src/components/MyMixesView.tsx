@@ -65,7 +65,8 @@ export function MyMixesView({
     { status: 'learned' as const, mixes: learned, cta: d.review, variant: 'secondary' as const },
   ].map((section) => ({ ...section, items: searchMixes(section.mixes, query) }));
   const searching = query.trim().length > 0;
-  const nothingFound = searching && sections.every((s) => s.items.length === 0);
+  const found = sections.reduce((sum, s) => sum + s.items.length, 0);
+  const nothingFound = searching && found === 0;
 
   return (
     <>
@@ -81,6 +82,9 @@ export function MyMixesView({
             {heading}
             <p role="status" className="mt-1 text-sm tabular-nums text-ink-2">
               {d.progressSummary(learning.length, learned.length)}
+            </p>
+            <p role="status" className="sr-only">
+              {searching && d.resultCount(found, learning.length + learned.length)}
             </p>
           </div>
           <Button variant="ghost" className="-mx-3.5 md:mx-0" onClick={onClear}>

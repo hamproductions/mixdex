@@ -1,14 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Lightbulb, RotateCcw } from 'lucide-react';
 import { useDisplay } from '../display';
-import { useHotkeys } from '../hooks/useHotkeys';
+import { useShortcuts } from '../hooks/useShortcuts';
+import { useSpoken } from '../hooks/useSpoken';
 import { audioEngine } from '../utils/audioEngine';
-import { buildOrderWindow, type OrderChoice } from '../utils/practiceLogic';
+import { applyOshiName, buildOrderWindow, type OrderChoice } from '../utils/practiceLogic';
 import type { MixItem } from '../types';
 import { StarterCall, TokenText } from './chant';
 import { SoundToggle } from './controls';
 import { StatusButtons } from './status';
-import { AnswerButton, DrillCard, DrillResult, KeyTip, MixHeader, type QueueState } from './drill';
+import {
+  AnswerButton,
+  DrillCard,
+  DrillResult,
+  MixHeader,
+  RESULT_ID,
+  ShortcutTip,
+  type QueueState,
+} from './drill';
 import { Button, IconButton } from './ui';
 
 interface OrderBuilderProps {
@@ -28,12 +37,13 @@ export function OrderBuilder({
   onRestart,
   next,
 }: OrderBuilderProps) {
-  const { d } = useDisplay();
+  const { d, scriptMode, oshiName } = useDisplay();
   const [completed, setCompleted] = useState(0);
   const [mistakes, setMistakes] = useState(0);
   const [streak, setStreak] = useState(0);
   const [wrongIndex, setWrongIndex] = useState<number | null>(null);
   const [hintActive, setHintActive] = useState(false);
+  const { region, say } = useSpoken();
   const boardRef = useRef<HTMLDivElement>(null);
   const choicesRef = useRef<HTMLDivElement>(null);
   const refocusAt = useRef<number | null>(null);
@@ -76,18 +86,31 @@ export function OrderBuilder({
       setMistakes((m) => m + 1);
       setStreak(0);
       setWrongIndex(choice.tokenIndex);
+      say(`${d.orderWrong}, ${d.orderMistakes(mistakes + 1)}`);
       return;
     }
     audioEngine.playCorrect();
     if (choicesRef.current?.contains(document.activeElement)) refocusAt.current = position;
     setWrongIndex(null);
     setHintActive(false);
+    say(completed + 1 < total ? `${d.quizCorrect}, ${d.orderStep(completed + 2, total)}` : '');
     setStreak((s) => s + 1);
     setCompleted(completed + 1);
     if (completed + 1 >= total) onComplete(mix.slug);
   };
 
-  useHotkeys((e) => {
+  const showHint = () => {
+    const isRomaji = scriptMode === 'romaji';
+    const word = applyOshiName((isRomaji ? reading : sequence)[completed], oshiName);
+    setHintActive(true);
+    say(
+      <>
+        {d.orderHint}: <span lang={isRomaji ? undefined : 'ja'}>{word}</span>
+      </>
+    );
+  };
+
+  useShortcuts((e) => {
     const position = Number(e.key) - 1;
     const choice = choices[position];
     if (!choice) return;
@@ -105,6 +128,7 @@ export function OrderBuilder({
       }
     >
       <StarterCall mix={mix} inline />
+      {region}
 
       <div
         ref={boardRef}
@@ -131,7 +155,7 @@ export function OrderBuilder({
           <Button icon={RotateCcw} onClick={onRestart}>
             {d.orderAgain}
           </Button>
-          <Button variant="primary" autoFocus onClick={next.onClick}>
+          <Button variant="primary" autoFocus aria-describedby={RESULT_ID} onClick={next.onClick}>
             {next.label}
           </Button>
         </DrillResult>
@@ -151,7 +175,7 @@ export function OrderBuilder({
               )}
             </p>
             <div className="-mr-2 flex shrink-0">
-              <Button variant="ghost" icon={Lightbulb} className="px-2" onClick={() => setHintActive(true)}>
+              <Button variant="ghost" icon={Lightbulb} className="px-2" onClick={showHint}>
                 {d.orderHint}
               </Button>
               <IconButton
@@ -180,7 +204,7 @@ export function OrderBuilder({
               </AnswerButton>
             ))}
           </div>
-          <KeyTip keys={d.orderTipKey} />
+          <ShortcutTip keys={d.orderTipKey} />
         </div>
       )}
     </DrillCard>

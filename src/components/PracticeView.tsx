@@ -4,7 +4,7 @@ import { BIG3, resolveMixes } from '../data/families';
 import { useDisplay } from '../display';
 import type { FadeLevel, LearnStatus, PracticeMode, RhythmSpeed } from '../types';
 import { EndingToggle, ScriptToggle } from './controls';
-import { DrillCard, DrillResult, type QueueState } from './drill';
+import { DrillCard, DrillResult, RESULT_ID, type QueueState } from './drill';
 import { FadeDrill } from './FadeDrill';
 import { OrderBuilder } from './OrderBuilder';
 import { PracticeSet } from './PracticeSet';
@@ -163,7 +163,7 @@ export function PracticeView({
 
   return (
     <div className="mx-auto grid w-full max-w-6xl gap-x-10 gap-y-4 px-4 pb-10 pt-4 sm:px-6 md:pt-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <h1 className="sr-only">{d.navPractice}</h1>
+      <h1 tabIndex={-1} className="sr-only">{d.navPractice}</h1>
       <PracticeSet
         queue={queue}
         showActive={mode !== 'quiz' && !finished}
@@ -204,11 +204,11 @@ export function PracticeView({
                     {d.startOver}
                   </Button>
                   {canNarrow ? (
-                    <Button variant="primary" autoFocus onClick={() => onChangeSet(unlearned)}>
+                    <Button variant="primary" autoFocus aria-describedby={RESULT_ID} onClick={() => onChangeSet(unlearned)}>
                       {d.practiceRemaining(unlearned.length)}
                     </Button>
                   ) : (
-                    <Button variant="primary" autoFocus onClick={() => continueIn('order')}>
+                    <Button variant="primary" autoFocus aria-describedby={RESULT_ID} onClick={() => continueIn('order')}>
                       {d.tryMode(d.modeOrder)}
                     </Button>
                   )}

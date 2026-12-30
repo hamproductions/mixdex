@@ -13,6 +13,8 @@ export interface Display {
   setStatus: (slug: string, status: LearnStatus | undefined) => void;
   muted: boolean;
   setMuted: (muted: boolean) => void;
+  shortcuts: boolean;
+  setShortcuts: (shortcuts: boolean) => void;
 }
 
 const DisplayContext = createContext<Display | null>(null);

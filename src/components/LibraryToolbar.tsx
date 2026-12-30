@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from 'react';
 import { useDisplay } from '../display';
-import { useHotkeys } from '../hooks/useHotkeys';
+import { useShortcuts } from '../hooks/useShortcuts';
 import type { CodexDensity } from '../types';
 import { DensityToggle, ScriptToggle } from './controls';
 import { SearchField } from './ui';
@@ -18,10 +18,10 @@ export function LibraryToolbar({
   onChangeDensity: (density: CodexDensity) => void;
   children?: ReactNode;
 }) {
-  const { d } = useDisplay();
+  const { d, shortcuts } = useDisplay();
   const searchRef = useRef<HTMLInputElement>(null);
 
-  useHotkeys((e) => {
+  useShortcuts((e) => {
     if (e.key !== '/') return;
     e.preventDefault();
     searchRef.current?.focus();
@@ -36,7 +36,7 @@ export function LibraryToolbar({
             value={query}
             onChange={onChangeQuery}
             inputRef={searchRef}
-            shortcut="/"
+            shortcut={shortcuts ? '/' : undefined}
           />
         </div>
         <div className="ml-auto hidden gap-2 md:flex">
@@ -46,7 +46,7 @@ export function LibraryToolbar({
       </div>
       <div className="mx-auto w-full max-w-6xl px-4 pb-1 sm:px-6 md:pb-2">
         {children}
-        <div className="mt-1 flex justify-between gap-2 md:hidden">
+        <div className="mt-1 flex flex-wrap justify-between gap-2 md:hidden">
           <ScriptToggle />
           <DensityToggle value={density} onChange={onChangeDensity} />
         </div>

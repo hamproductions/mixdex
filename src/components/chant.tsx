@@ -152,7 +152,11 @@ export function ChantStage({
         key={index}
         type="button"
         onClick={() => onTogglePeek(index)}
-        aria-label={hidden ? d.revealBlock(index + 1) : d.hideBlock(spoken)}
+        aria-label={
+          hidden
+            ? d.revealBlock(index + 1, fadeLevel === 'hints' ? maskToken(spoken, fadeLevel) : '')
+            : d.hideBlock(spoken)
+        }
         className={cell}
       >
         {text}

@@ -198,6 +198,17 @@ export default function App() {
     if (mix) clearProgress([slug], d.progressRemoved(mixTitle(mix, lang)));
   };
 
+  const shownView = useRef(route.view);
+  useEffect(() => {
+    if (shownView.current === route.view) return;
+    shownView.current = route.view;
+    if (document.activeElement !== document.body) return;
+    const heading =
+      document.querySelector<HTMLElement>('[data-drill-heading]') ??
+      document.querySelector<HTMLElement>('main h1');
+    heading?.focus({ preventScroll: true });
+  }, [route.view]);
+
   const clearToast = useCallback(() => setToast(null), []);
   useEffect(clearToast, [route.view, clearToast]);
 
@@ -215,6 +226,8 @@ export default function App() {
     setStatus,
     muted: prefs.muted,
     setMuted: (muted) => patchPrefs({ muted }),
+    shortcuts: prefs.shortcuts,
+    setShortcuts: (shortcuts) => patchPrefs({ shortcuts }),
   };
 
   const actions: MixActions = {
